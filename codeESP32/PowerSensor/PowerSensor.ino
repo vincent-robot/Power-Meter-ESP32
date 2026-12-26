@@ -153,7 +153,7 @@ void loop() {
         Serial.println("MQTT publish failed");
         WebSerial.println("MQTT publish failed");
     }
-    WebSerial.print("Power UI : "); WebSerial.print(UI); WebSerial.print(" watts");
+    WebSerial.print("Power UI : "); WebSerial.print(UI); WebSerial.println(" watts");
   
   }
  
