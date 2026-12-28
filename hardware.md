@@ -51,7 +51,7 @@ Pour rendre le signal entièrement positif sans écrêtage ni risque pour l'ADC,
 - Une borne du capteur SCT-013 est reliée à la masse virtuelle.
 - L'autre borne du capteur est reliée à l'entrée analogique **`GPIO 34`** (`ANALOGIN` dans `PowerUI.h`).
 
-![Schéma du circuit de polarisation](images/rectifier-schematics.jpg)
+![Schéma du circuit de polarisation](images/rectifier-schematics.svg)
 
 ---
 

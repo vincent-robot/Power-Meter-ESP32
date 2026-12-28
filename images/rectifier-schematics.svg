@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440" role="img" aria-label="Schéma du circuit de polarisation à masse virtuelle pour capteur SCT-013-030 et ESP32">
+  <defs>
+    <style>
+      .title { font: 700 18px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .subtitle { font: 400 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .comp-title { font: 700 15px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .comp-sub { font: 400 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #475569; }
+      .label-bold { font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #0f172a; }
+      .label-val { font: 600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #334155; }
+      .label-vcc { font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #b91c1c; }
+      .label-sig { font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #1d4ed8; }
+      .label-gnd { font: 700 13px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #334155; }
+      .label-vgnd { font: 600 11.5px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: #0f766e; }
+      .pin-label { font: 600 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #1e293b; }
+      .pin-sub { font: 400 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #64748b; }
+      .wire-sig { fill: none; stroke: #2563eb; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-vcc { fill: none; stroke: #dc2626; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-gnd { fill: none; stroke: #334155; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .wire-vgnd { fill: none; stroke: #0f766e; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+      .comp-body { fill: #ffffff; stroke: #1e293b; stroke-width: 2.2; }
+    </style>
+  </defs>
+
+  <!-- Card background (readable on both light and dark themes) -->
+  <rect x="0.75" y="0.75" width="858.5" height="438.5" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="36" y="40" class="title">Circuit de polarisation (masse virtuelle ~1,65 V)</text>
+  <text x="36" y="60" class="subtitle">Adaptation du signal alternatif du capteur SCT-013-030 vers l'entrée analogique 0–3,3 V de l'ESP32</text>
+  <line x1="36" y1="74" x2="824" y2="74" stroke="#e2e8f0" stroke-width="1"/>
+
+  <!-- ==================== SCT-013-030 Block ==================== -->
+  <g id="sensor">
+    <rect x="48" y="106" width="168" height="104" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+    <!-- Small CT clamp icon -->
+    <circle cx="80" cy="145" r="14" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+    <circle cx="80" cy="145" r="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <line x1="90" y1="135" x2="96" y2="129" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round"/>
+
+    <text x="106" y="143" class="comp-title">SCT-013-030</text>
+    <text x="106" y="161" class="comp-sub">30 A / 1 V AC</text>
+    <text x="132" y="191" text-anchor="middle" class="pin-sub">Pince de courant</text>
+
+    <!-- Output terminals -->
+    <circle cx="216" cy="134" r="3.8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+    <circle cx="216" cy="184" r="3.8" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  </g>
+
+  <!-- ==================== ESP32 Block ==================== -->
+  <g id="esp32">
+    <rect x="646" y="106" width="168" height="260" rx="10" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="730" y="266" text-anchor="middle" class="comp-title">ESP32</text>
+    <text x="730" y="284" text-anchor="middle" class="comp-sub">DevKit v1</text>
+    <line x1="668" y1="240" x2="792" y2="240" stroke="#cbd5e1" stroke-width="1"/>
+    <line x1="668" y1="300" x2="792" y2="300" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Pin: GPIO 34 -->
+    <circle cx="646" cy="134" r="4.2" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="660" y="138" class="pin-label">GPIO 34</text>
+    <text x="660" y="153" class="pin-sub">ADC1_CH6 (ANALOGIN)</text>
+
+    <!-- Pin: 3V3 -->
+    <circle cx="646" cy="188" r="4.2" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="660" y="192" class="pin-label">3V3</text>
+    <text x="660" y="207" class="pin-sub">+3,3 V</text>
+
+    <!-- Pin: GND -->
+    <circle cx="646" cy="340" r="4.2" fill="#334155" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="660" y="344" class="pin-label">GND</text>
+  </g>
+
+  <!-- ==================== Wiring ==================== -->
+  <!-- Signal wire: SCT-013 top -> ESP32 GPIO 34 -->
+  <line x1="220" y1="134" x2="642" y2="134" class="wire-sig"/>
+  <text x="430" y="124" text-anchor="middle" class="label-sig">Signal décalé (≈ 1,65 V ± 0,5 V crête)</text>
+
+  <!-- 3.3V wire: ESP32 3V3 -> top of R1 -->
+  <polyline points="642,188 470,188 470,206" class="wire-vcc"/>
+  <text x="556" y="180" text-anchor="middle" class="label-vcc">3,3 V</text>
+
+  <!-- Virtual ground wire: SCT-013 bottom -> C1 top & R1/R2 midpoint -->
+  <polyline points="220,184 290,184 290,270 470,270" class="wire-vgnd"/>
+
+  <!-- R1 bottom to midpoint -->
+  <line x1="470" y1="252" x2="470" y2="270" class="wire-vgnd"/>
+  <!-- Midpoint to R2 top -->
+  <line x1="470" y1="270" x2="470" y2="284" class="wire-vgnd"/>
+
+  <!-- C1 top branch down -->
+  <line x1="364" y1="270" x2="364" y2="302" class="wire-vgnd"/>
+
+  <!-- GND wires -->
+  <!-- C1 bottom to GND rail -->
+  <line x1="364" y1="314" x2="364" y2="340" class="wire-gnd"/>
+  <!-- R2 bottom to GND rail -->
+  <line x1="470" y1="330" x2="470" y2="340" class="wire-gnd"/>
+  <!-- Horizontal GND rail to ESP32 GND -->
+  <line x1="364" y1="340" x2="642" y2="340" class="wire-gnd"/>
+
+  <!-- Standard GND symbol centered below rail -->
+  <line x1="470" y1="340" x2="470" y2="360" class="wire-gnd"/>
+  <line x1="454" y1="360" x2="486" y2="360" class="wire-gnd"/>
+  <line x1="460" y1="367" x2="480" y2="367" class="wire-gnd"/>
+  <line x1="465" y1="374" x2="475" y2="374" class="wire-gnd"/>
+  <text x="556" y="332" text-anchor="middle" class="label-gnd">GND</text>
+
+  <!-- ==================== Components ==================== -->
+  <!-- R1: 10 kΩ (IEC rectangle, 22×46) -->
+  <g id="r1">
+    <rect x="459" y="206" width="22" height="46" class="comp-body"/>
+    <text x="492" y="226" class="label-bold">R1</text>
+    <text x="492" y="242" class="label-val">10 kΩ</text>
+  </g>
+
+  <!-- R2: 10 kΩ (IEC rectangle, 22×46) -->
+  <g id="r2">
+    <rect x="459" y="284" width="22" height="46" class="comp-body"/>
+    <text x="492" y="304" class="label-bold">R2</text>
+    <text x="492" y="320" class="label-val">10 kΩ</text>
+  </g>
+
+  <!-- C1: 10 µF (capacitor) -->
+  <g id="c1">
+    <line x1="346" y1="302" x2="382" y2="302" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+    <line x1="346" y1="314" x2="382" y2="314" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+    <text x="336" y="306" text-anchor="end" class="label-bold">C1</text>
+    <text x="336" y="322" text-anchor="end" class="label-val">10 µF</text>
+  </g>
+
+  <!-- ==================== Junction Dots & Node Label ==================== -->
+  <circle cx="364" cy="270" r="4" fill="#0f766e"/>
+  <circle cx="470" cy="270" r="4" fill="#0f766e"/>
+  <circle cx="470" cy="340" r="4" fill="#334155"/>
+
+  <!-- Virtual ground callout (positioned cleanly left of the x=290 wire) -->
+  <line x1="256" y1="270" x2="286" y2="270" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <rect x="108" y="250" width="148" height="40" rx="6" fill="#f0fdfa" stroke="#5eead4" stroke-width="1.2"/>
+  <text x="182" y="267" text-anchor="middle" class="label-vgnd">Masse virtuelle</text>
+  <text x="182" y="282" text-anchor="middle" class="label-vgnd">Vref ≈ 1,65 V</text>
+
+  <!-- Footer note -->
+  <line x1="36" y1="396" x2="824" y2="396" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="36" y="418" class="subtitle">Note : R1 et R2 forment un pont diviseur 1:2 (3,3 V → 1,65 V). C1 découple la masse virtuelle en alternatif (50 Hz).</text>
+</svg>
