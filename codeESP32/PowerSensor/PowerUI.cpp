@@ -1,39 +1,38 @@
 #include "Arduino.h"
 #include "PowerUI.h"
-#include <WebSerial.h>
 
 double PowerUI::calcVI(unsigned int timeout)
 {
-  unsigned int numberOfSamples = 0;                        //This is now incremented
-  int sampleI;
-  double filteredI;                                //Low-pass filter output
-  double sqI = 0.0, sumI = 0.0;                    //sq = squared, sum = Sum
+  unsigned int numberOfSamples = 0;                // Count of samples taken
+  uint32_t sampleI;                                // Calibrated ADC reading in mV
+  double filteredI;                                // Low-pass filter output in mV
+  double sqI = 0.0, sumI = 0.0;                    // sq = squared, sum = sum
 
 
 //-------------------------------------------------------------------------------------------------------------------------
 // 1) Main measurement loop
 //-------------------------------------------------------------------------------------------------------------------------
-long start = millis();    //millis()-start makes sure it doesnt get stuck in the loop if there is an error.
-while ((millis()-start)<timeout)
+unsigned long start = millis(); // unsigned long handles millis() wrap-around cleanly
+while ((millis() - start) < timeout)
   {
     numberOfSamples++;                       //Count number of times looped.
 
     //-----------------------------------------------------------------------------
-    // A) Read in raw voltage and current samples
+    // A) Read calibrated current sensor voltage in mV
     //-----------------------------------------------------------------------------
-    sampleI = analogRead(ANALOGIN);                 //Read in raw current signal
+    sampleI = analogReadMilliVolts(ANALOGIN);       // eFuse-calibrated reading (mV)
 
     //-----------------------------------------------------------------------------
-    // B) Apply digital low pass filters to extract the 2.5 V or 1.65 V dc offset,
-    //     then subtract this - signal is now centred on 0 counts.
+    // B) Apply digital low pass filter to extract the ~1650 mV DC offset,
+    //    then subtract this - signal is now centred on 0 mV.
     //-----------------------------------------------------------------------------
     offsetI = offsetI + ((sampleI - offsetI) / 1024.0);
     filteredI = sampleI - offsetI;
       
-     //-----------------------------------------------------------------------------
+    //-----------------------------------------------------------------------------
     // C) Root-mean-square method current
     //-----------------------------------------------------------------------------
-    sqI = filteredI * filteredI;                //1) square current values
+    sqI = filteredI * filteredI;                //1) square voltage values (mV^2)
     sumI += sqI;                                //2) sum
   }
 
@@ -41,15 +40,13 @@ while ((millis()-start)<timeout)
 //-------------------------------------------------------------------------------------------------------------------------
 // 3) Post loop calculations
 //-------------------------------------------------------------------------------------------------------------------------
-  //Calculation of the root of the mean of the voltage and current squared (rms)
-  //Calibration coefficients applied.
   if (numberOfSamples == 0) {
     return 0.0;
   }
-  double I_RATIO = ((ADCVOLTAGE * AVRATIO ) / SAMPLINGSCALE);
+  double I_RATIO = (AVRATIO / 1000.0); // mV -> V, then multiplied by A/V ratio
   double Irms = I_RATIO * sqrt(sumI / numberOfSamples);
 
-  //Calculation power values
+  // Apparent power calculation (VA)
   double apparentPower = VOLTAGE * Irms;
 
   return apparentPower;

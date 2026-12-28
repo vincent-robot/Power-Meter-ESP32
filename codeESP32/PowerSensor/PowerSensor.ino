@@ -31,6 +31,9 @@ const long mqttAttemptInterval = 5000;
 
 static unsigned long lastPublish = 0;
 const long publishInterval = 5000; // Publier toutes les 5 secondes
+// Fenêtre de mesure : multiple exact de 20 ms (50 Hz) pour limiter l'erreur RMS
+// tout en gardant loop() réactive pour ArduinoOTA.handle() et client.loop()
+const unsigned int measurementWindowMs = 1000; // 50 périodes à 50 Hz
 
 
 
@@ -106,6 +109,10 @@ void reconnectMqtt() {
 
 void setup() {
   Serial.begin(115200);
+  // Configuration explicite de l'ADC1 pour la mesure calibrée en mV
+  analogReadResolution(12);
+  analogSetPinAttenuation(ANALOGIN, ADC_11db);
+
   initWiFi();
   
   WebSerial.begin(&server);
@@ -145,7 +152,7 @@ void loop() {
        lastPublish = millis();
        
     // ... Logique de lecture, conversion et publication
-    double UI = emon1.calcVI(9997);
+    double UI = emon1.calcVI(measurementWindowMs);
     char UIString[8];
     dtostrf(UI, 1, 0, UIString);
 
@@ -153,7 +160,8 @@ void loop() {
         Serial.println("MQTT publish failed");
         WebSerial.println("MQTT publish failed");
     }
-    WebSerial.print("Power UI : "); WebSerial.print(UI); WebSerial.println(" watts");
+    Serial.print("Power UI : "); Serial.print(UI); Serial.println(" VA");
+    WebSerial.print("Power UI : "); WebSerial.print(UI); WebSerial.println(" VA");
   
   }
  
